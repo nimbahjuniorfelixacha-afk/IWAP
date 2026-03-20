@@ -1,2 +1,2 @@
-# IWAP
+# SWAP
 waste prediction 
