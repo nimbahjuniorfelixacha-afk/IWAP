@@ -1,17 +1,4 @@
-"""
-============================================================
-  waste_app.py — Waste Generation Predictor
-============================================================
 
-HOW TO RUN THIS APP:
-  1. Make sure these files are in the same folder as this script:
-       - waste_model.pkl
-       - label_encoder.pkl
-       - project4_waste_generation.csv
-  2. Open your terminal in that folder
-  3. Run: streamlit run waste_app.py
-  4. A browser window will open automatically at http://localhost:8501
-"""
 
 # ── IMPORTS ───────────────────────────────────────────────────────────────────
 # streamlit is the library that turns this Python script into a web app
@@ -205,7 +192,7 @@ st.markdown("---")
 # st.tabs() creates clickable tabs at the top of the page
 # Each tab is a separate section of the app
 # tab1, tab2, tab3 are context managers — we use 'with tab1:' to add content to each tab
-tab1, tab2, tab3 = st.tabs([" Make a Prediction", "Explore the Data", "ℹHow It Works"])
+tab1, tab2, tab3 = st.tabs([" Make a Prediction", "Explore the Data", "How It Works"])
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -258,7 +245,7 @@ with tab1:
         market_present = st.radio(
             "Is there a Market in this area?",
             options=[0, 1],
-            format_func=lambda x: "Yes ✅" if x == 1 else "No ❌",
+            format_func=lambda x: "Yes " if x == 1 else "No ",
             horizontal=True
         )
     # Everything inside 'with col2:' appears in the RIGHT column
@@ -295,7 +282,7 @@ with tab1:
         industrial_zone = st.radio(
             "Is it an Industrial Zone?",
             options=[0, 1],
-            format_func=lambda x: "Yes ✅" if x == 1 else "No ❌",
+            format_func=lambda x: "Yes " if x == 1 else "No ",
             horizontal=True
         )
 
@@ -566,7 +553,7 @@ with col2:
 
         # Final note about the schedule window
         st.caption(
-            f"📌 Collection days for upcoming week"
+            f" Collection days for upcoming week"
             f"Collection days are Tuesday to Saturday only."
         )
 
@@ -701,12 +688,12 @@ with tab2:
 #  TAB 3 — HOW IT WORKS
 # ══════════════════════════════════════════════════════════════════════════════
 with tab3:
-    st.subheader(" How Does This App Work?")
+    st.subheader("How Does This App Work?")
 
     # st.markdown() renders Markdown text
     # ### = medium heading, ** ** = bold text, - = bullet point
     st.markdown("""
-    ### 🤖 What is Machine Learning?
+    ###  What is Machine Learning?
     Machine learning is when we teach a computer to find patterns in data and use those
     patterns to make predictions on new data it has never seen before.
 
@@ -746,13 +733,13 @@ with tab3:
     st.markdown("""
     ---
 
-    ### 🌲 The Model: Random Forest
+    ### The Model: Random Forest
     We trained 3 models and compared them. Random Forest performed best:
 
     | Model | R² Score | Meaning |
     |-------|----------|---------|
     | Linear Regression | ~0.50 | Explains 50% of waste variation |
-    | **Random Forest** | **~0.91** | **Explains 91% of waste variation ✅** |
+    | **Random Forest** | **~0.91** | **Explains 91% of waste variation** |
     | Gradient Boosting | ~0.88 | Explains 88% of waste variation |
 
     **Random Forest** works by building 100 different decision trees on random
